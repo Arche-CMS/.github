@@ -1,0 +1,39 @@
+import{_ as s,o as n,c as e,a2 as p}from"./chunks/framework.BWuWLRhz.js";const u=JSON.parse('{"title":"Architecture","description":"","frontmatter":{},"headers":[],"relativePath":"guide/architecture.md","filePath":"guide/architecture.md","lastUpdated":1784033818000}'),t={name:"guide/architecture.md"};function i(l,a,o,r,c,d){return n(),e("div",null,[...a[0]||(a[0]=[p(`<h1 id="architecture" tabindex="-1">Architecture <a class="header-anchor" href="#architecture" aria-label="Permalink to &quot;Architecture&quot;">​</a></h1><h2 id="modular-monolith" tabindex="-1">Modular Monolith <a class="header-anchor" href="#modular-monolith" aria-label="Permalink to &quot;Modular Monolith&quot;">​</a></h2><p>Arche CMS follows a <strong>modular monolith</strong> architecture — all packages live in a single process but are organized into distinct, loosely-coupled modules with well-defined interfaces.</p><div class="language- vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang"></span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>┌─────────────────────────────────────────────┐</span></span>
+<span class="line"><span>│                  Admin UI                    │</span></span>
+<span class="line"><span>│          (React 19 + Vite + shadcn)         │</span></span>
+<span class="line"><span>├─────────────────────────────────────────────┤</span></span>
+<span class="line"><span>│                 API Server                   │</span></span>
+<span class="line"><span>│         (Fastify + Mercurius GraphQL)        │</span></span>
+<span class="line"><span>├──────────┬──────────┬──────────┬────────────┤</span></span>
+<span class="line"><span>│  REST    │ GraphQL  │  Auth    │   Media    │</span></span>
+<span class="line"><span>│  Routes  │  Routes  │         │   Routes   │</span></span>
+<span class="line"><span>├──────────┴──────────┴──────────┴────────────┤</span></span>
+<span class="line"><span>│            Plugin System                     │</span></span>
+<span class="line"><span>├──────────┬──────────┬──────────┬────────────┤</span></span>
+<span class="line"><span>│ Schema   │ Database │ Permissions│ Storage  │</span></span>
+<span class="line"><span>│ Engine   │ Adapter  │  Engine   │ Adapter   │</span></span>
+<span class="line"><span>├──────────┴──────────┴──────────┴────────────┤</span></span>
+<span class="line"><span>│              Core Framework                  │</span></span>
+<span class="line"><span>│   (DI Container, Event Bus, Lifecycle,      │</span></span>
+<span class="line"><span>│               Config, Logger)               │</span></span>
+<span class="line"><span>└─────────────────────────────────────────────┘</span></span></code></pre></div><h2 id="key-design-decisions" tabindex="-1">Key Design Decisions <a class="header-anchor" href="#key-design-decisions" aria-label="Permalink to &quot;Key Design Decisions&quot;">​</a></h2><h3 id="schema-as-code" tabindex="-1">Schema-as-Code <a class="header-anchor" href="#schema-as-code" aria-label="Permalink to &quot;Schema-as-Code&quot;">​</a></h3><p>Schema definitions are TypeScript files in <code>cms/collections/</code>, <code>cms/globals/</code>, and <code>cms/components/</code>. On startup, the CMS loads, validates, and generates everything from these files. No admin UI required to define content models.</p><h3 id="adapter-pattern" tabindex="-1">Adapter Pattern <a class="header-anchor" href="#adapter-pattern" aria-label="Permalink to &quot;Adapter Pattern&quot;">​</a></h3><p>Database and storage use adapter interfaces (<code>DatabaseAdapter</code>, <code>StorageAdapter</code>) so you can swap implementations without changing application code.</p><h3 id="plugin-system" tabindex="-1">Plugin System <a class="header-anchor" href="#plugin-system" aria-label="Permalink to &quot;Plugin System&quot;">​</a></h3><p>Everything is a plugin. The plugin manager hooks into schema loading, route registration, and request handling via typed hooks and extension points.</p><h3 id="event-driven-internals" tabindex="-1">Event-Driven Internals <a class="header-anchor" href="#event-driven-internals" aria-label="Permalink to &quot;Event-Driven Internals&quot;">​</a></h3><p>The event bus enables loose coupling between packages. Plugins can listen to lifecycle events (schema loaded, route registered, CRUD operation) without importing specific packages.</p><h2 id="data-flow" tabindex="-1">Data Flow <a class="header-anchor" href="#data-flow" aria-label="Permalink to &quot;Data Flow&quot;">​</a></h2><div class="language- vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang"></span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>Client Request</span></span>
+<span class="line"><span>      │</span></span>
+<span class="line"><span>      ▼</span></span>
+<span class="line"><span>  Fastify Server</span></span>
+<span class="line"><span>      │</span></span>
+<span class="line"><span>      ├── Auth Middleware (JWT verification)</span></span>
+<span class="line"><span>      ├── Permissions Checker (RBAC)</span></span>
+<span class="line"><span>      ├── Plugin Hooks (beforeRequest)</span></span>
+<span class="line"><span>      │</span></span>
+<span class="line"><span>      ├── REST Router ──► Handler ──► Database Adapter ──► SQL/NoSQL</span></span>
+<span class="line"><span>      │       │                        │</span></span>
+<span class="line"><span>      │       └── OpenAPI/Swagger ──────┘</span></span>
+<span class="line"><span>      │</span></span>
+<span class="line"><span>      ├── GraphQL Router ──► Resolver ──► Database Adapter</span></span>
+<span class="line"><span>      │       │</span></span>
+<span class="line"><span>      │       └── GraphiQL</span></span>
+<span class="line"><span>      │</span></span>
+<span class="line"><span>      └── Media Routes ──► Storage Adapter ──► Local/S3/R2</span></span>
+<span class="line"><span>      │</span></span>
+<span class="line"><span>      ├── Plugin Hooks (afterRequest)</span></span>
+<span class="line"><span>      └── Response</span></span></code></pre></div>`,15)])])}const g=s(t,[["render",i]]);export{u as __pageData,g as default};
